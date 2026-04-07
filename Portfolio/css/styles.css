@@ -1,12 +1,23 @@
 /* =========================
-   CSS VARIABLES (COLORS)
+   CSS VARIABLES
    ========================= */
 :root {
     --primary-color: #2563eb;
     --secondary-color: #1e40af;
-    --background-color: #ffffff;
-    --text-color: #1f2937;
     --accent-color: #f59e0b;
+
+    --background-color: #f8fafc;
+    --surface-color: #ffffff;
+    --text-color: #1f2937;
+    --muted-text: #6b7280;
+    --border-color: #d1d5db;
+
+    --header-footer-bg: #2563eb;
+    --header-footer-text: #ffffff;
+
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: 0.3s ease;
 
     --font-main: Arial, sans-serif;
 }
@@ -21,27 +32,52 @@
 }
 
 /* =========================
-   BODY (Mobile First)
+   BODY
    ========================= */
 body {
     font-family: var(--font-main);
     background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.6;
-    padding: 10px;
+    padding: 0;
 }
 
 /* =========================
-   HEADER & NAV (Flexbox)
+   GLOBAL LAYOUT
    ========================= */
-header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 15px;
+header,
+main,
+footer {
+    width: 100%;
 }
 
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+header {
+    background-color: var(--header-footer-bg);
+    color: var(--header-footer-text);
+    padding: 20px 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
 nav {
-    display: flex; /* FLEXBOX USED */
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
@@ -49,61 +85,206 @@ nav {
 
 nav ul {
     list-style: none;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 0;
 }
 
-/* Hide menu by default (mobile) */
-nav ul {
-    display: none;
-}
-
-/* Show menu when active */
 nav ul.active {
     display: flex;
 }
 
+nav li {
+    width: 100%;
+}
+
 nav a {
+    display: block;
+    width: 100%;
     color: white;
     text-decoration: none;
     font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background-color var(--transition), color var(--transition);
 }
 
-/* Hover + Focus (ACCESSIBILITY) */
 nav a:hover,
 nav a:focus {
+    background-color: rgba(255, 255, 255, 0.15);
     color: var(--accent-color);
 }
 
 /* =========================
-   MAIN CONTENT
+   HEADINGS & TEXT
    ========================= */
-main {
-    margin-top: 20px;
-}
-
-section {
-    margin-bottom: 30px;
-}
-
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     margin-bottom: 10px;
 }
 
+h2 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+p {
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
 /* =========================
-   BUTTON (for future JS)
+   SECTION / CARD STYLE
+   ========================= */
+section,
+article {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+article {
+    margin-top: 20px;
+}
+
+/* =========================
+   BUTTONS
    ========================= */
 button {
-    padding: 10px 15px;
+    padding: 10px 16px;
     border: none;
+    border-radius: 8px;
     background-color: var(--secondary-color);
     color: white;
     cursor: pointer;
+    margin: 5px 8px 5px 0;
+    font-size: 0.95rem;
+    transition: background-color var(--transition), transform var(--transition);
 }
 
 button:hover {
     background-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+button:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* =========================
+   SECTION LINKS
+   ========================= */
+section a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+section a:hover,
+section a:focus {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   CANVAS
+   ========================= */
+canvas {
+    display: block;
+    max-width: 100%;
+    margin-top: 10px;
+    border-radius: 8px;
+    background-color: white;
+}
+
+/* =========================
+   PROJECT OUTPUT AREAS
+   ========================= */
+#counter,
+#rps-result,
+#buzzword-display {
+    margin: 12px 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* =========================
+   ROCK PAPER SCISSORS BUTTONS
+   ========================= */
+.rps-btn {
+    margin: 5px 8px 5px 0;
+}
+
+/* =========================
+   API POSTS
+   ========================= */
+#posts-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#posts-container .post {
+    padding: 20px 22px;
+    border: 1px solid var(--border-color);
+    border-left: 6px solid var(--accent-color);
+    border-radius: 14px;
+    background-color: #f3f4f6;
+    box-shadow: var(--shadow);
+}
+
+#posts-container .post h3 {
+    margin-bottom: 12px;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+#posts-container .post p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+#posts-container .post a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent-color);
+    font-weight: bold;
+    text-decoration: none;
+    background: none;
+    padding: 0;
+}
+
+#posts-container .post a:hover,
+#posts-container .post a:focus {
+    text-decoration: underline;
+    background: none;
+    transform: none;
+    color: var(--accent-color);
 }
 
 /* =========================
@@ -111,72 +292,106 @@ button:hover {
    ========================= */
 footer {
     text-align: center;
-    margin-top: 20px;
-    padding: 10px;
-    background-color: var(--primary-color);
-    color: white;
+    margin-top: 40px;
+    padding: 15px;
+    background-color: var(--header-footer-bg);
+    color: var(--header-footer-text);
 }
 
 /* =========================
-   RESPONSIVE DESIGN (768px+)
+   TABLET & DESKTOP
    ========================= */
 @media (min-width: 768px) {
+    header {
+        padding: 20px 50px;
+        text-align: center;
+    }
+
+    main {
+        padding: 0 30px;
+    }
 
     nav {
-        flex-direction: row;
-        justify-content: space-between;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
 
     nav ul {
         display: flex !important;
         flex-direction: row;
+        justify-content: center;
+        width: auto;
+        margin-top: 10px;
     }
 
-    body {
-        padding: 20px 50px;
+    nav li {
+        width: auto;
     }
 
+    nav a {
+        width: auto;
+    }
+
+    #menu-toggle {
+        display: none;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
 }
 
 /* =========================
    DARK MODE
    ========================= */
 .dark-mode {
-    background-color: #111827;
-    color: #f9fafb;
+    --background-color: #111827;
+    --surface-color: #1f2937;
+    --text-color: #f9fafb;
+    --muted-text: #d1d5db;
+    --border-color: #374151;
+
+    --header-footer-bg: #000000;
+    --header-footer-text: #ffffff;
 }
 
-.dark-mode header,
-.dark-mode footer {
-    background-color: #000000;
+.dark-mode body {
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
 
-/* =========================
-   ROCK PAPER SCISSORS BUTTONS (Optional for Marks)
-   ========================= */
-.rps-btn {
-    margin: 5px;
+.dark-mode h2 {
+    color: #60a5fa;
 }
 
-/* =========================
-   API POST GENERATOR STYLING
-   ========================= */
-#posts-container {
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.dark-mode p,
+.dark-mode li {
+    color: var(--text-color);
 }
 
-#posts-container .post {
-    padding: 15px;
-    border: 2px solid var(--accent-color);
-    border-radius: 8px;
-    background-color: #f3f4f6;
+.dark-mode section,
+.dark-mode article {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+}
+
+.dark-mode canvas {
+    background-color: #f9fafb;
 }
 
 .dark-mode #posts-container .post {
-    background-color: #1f2937;
-    border-color: var(--primary-color);
-    color: #f9fafb;
+    background-color: #111827;
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.dark-mode #posts-container .post h3 {
+    color: #6ea8ff;
+}
+
+.dark-mode nav a:hover,
+.dark-mode nav a:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--accent-color);
 }

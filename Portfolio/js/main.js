@@ -3,8 +3,7 @@
 // ==========================
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    console.log("JS Loaded Successfully"); // Debug check
+    console.log("JS Loaded Successfully");
 
     // ==========================
     // DARK MODE TOGGLE
@@ -73,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
             button.addEventListener("click", function () {
                 const userChoice = button.getAttribute("data-choice");
                 const choices = ["rock", "paper", "scissors"];
-                const computerChoice = choices[Math.floor(Math.random() * 3)];
+                const computerChoice = choices[Math.floor(Math.random() * choices.length)];
 
                 let result = "";
 
@@ -89,8 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     result = "You lose!";
                 }
 
-                resultDisplay.textContent =
-                    `You chose ${userChoice}, computer chose ${computerChoice}. ${result}`;
+                resultDisplay.textContent = `You chose ${userChoice}, computer chose ${computerChoice}. ${result}`;
             });
         });
     }
@@ -102,8 +100,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const buzzwordDisplay = document.getElementById("buzzword-display");
 
     const buzzwords = [
-        "Synergy", "Leverage", "Ecosystem", "Paradigm", "Blockchain",
-        "Disruptive", "AI-driven", "Scalable", "Innovative", "Cloud-native"
+        "Synergy",
+        "Leverage",
+        "Ecosystem",
+        "Paradigm",
+        "Blockchain",
+        "Disruptive",
+        "AI-driven",
+        "Scalable",
+        "Innovative",
+        "Cloud-native"
     ];
 
     if (buzzwordBtn && buzzwordDisplay) {
@@ -117,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // FLATLAND ANIMATION
     // ==========================
     const canvas = document.getElementById("flatland-animation");
+
     if (canvas) {
         const ctx = canvas.getContext("2d");
         let x = 0;
@@ -124,10 +131,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "var(--accent-color)";
-            ctx.fillRect(x, 80, 50, 50);
+
+            ctx.fillStyle = "#f59e0b";
+            ctx.fillRect(x, 75, 50, 50);
+
             x += speed;
-            if (x + 50 > canvas.width || x < 0) speed = -speed;
+
+            if (x + 50 >= canvas.width || x <= 0) {
+                speed = -speed;
+            }
+
             requestAnimationFrame(animate);
         }
 
@@ -135,35 +148,41 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ==========================
-    // API POST GENERATOR
+    // FETCH REAL POSTS FROM API
     // ==========================
     const fetchPostsBtn = document.getElementById("fetch-posts-btn");
     const postsContainer = document.getElementById("posts-container");
 
     if (fetchPostsBtn && postsContainer) {
         fetchPostsBtn.addEventListener("click", async function () {
-            postsContainer.innerHTML = "<p>Loading posts...</p>";
+            postsContainer.innerHTML = "<p>Loading real posts...</p>";
 
             try {
-                const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
-                const posts = await response.json();
+                const response = await fetch("https://dev.to/api/articles?per_page=5");
 
-                postsContainer.innerHTML = ""; // Clear loading message
+                if (!response.ok) {
+                    throw new Error("Failed to fetch posts");
+                }
+
+                const posts = await response.json();
+                postsContainer.innerHTML = "";
 
                 posts.forEach(post => {
                     const postDiv = document.createElement("div");
                     postDiv.classList.add("post");
+
                     postDiv.innerHTML = `
                         <h3>${post.title}</h3>
-                        <p>${post.body}</p>
+                        <p>${post.description || "No description available."}</p>
+                        <a href="${post.url}" target="_blank" rel="noopener noreferrer">Read Full Post</a>
                     `;
+
                     postsContainer.appendChild(postDiv);
                 });
             } catch (error) {
-                postsContainer.innerHTML = "<p>Failed to fetch posts. Please try again.</p>";
+                postsContainer.innerHTML = "<p>Failed to fetch real posts. Please try again.</p>";
                 console.error("Error fetching posts:", error);
             }
         });
     }
-
 });
