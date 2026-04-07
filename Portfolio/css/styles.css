@@ -1,0 +1,182 @@
+/* =========================
+   CSS VARIABLES (COLORS)
+   ========================= */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --background-color: #ffffff;
+    --text-color: #1f2937;
+    --accent-color: #f59e0b;
+
+    --font-main: Arial, sans-serif;
+}
+
+/* =========================
+   RESET
+   ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY (Mobile First)
+   ========================= */
+body {
+    font-family: var(--font-main);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 10px;
+}
+
+/* =========================
+   HEADER & NAV (Flexbox)
+   ========================= */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px;
+}
+
+nav {
+    display: flex; /* FLEXBOX USED */
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Hide menu by default (mobile) */
+nav ul {
+    display: none;
+}
+
+/* Show menu when active */
+nav ul.active {
+    display: flex;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hover + Focus (ACCESSIBILITY) */
+nav a:hover,
+nav a:focus {
+    color: var(--accent-color);
+}
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+main {
+    margin-top: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 10px;
+}
+
+/* =========================
+   BUTTON (for future JS)
+   ========================= */
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--accent-color);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* =========================
+   RESPONSIVE DESIGN (768px+)
+   ========================= */
+@media (min-width: 768px) {
+
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    nav ul {
+        display: flex !important;
+        flex-direction: row;
+    }
+
+    body {
+        padding: 20px 50px;
+    }
+
+}
+
+/* =========================
+   DARK MODE
+   ========================= */
+.dark-mode {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+.dark-mode header,
+.dark-mode footer {
+    background-color: #000000;
+}
+
+/* =========================
+   ROCK PAPER SCISSORS BUTTONS (Optional for Marks)
+   ========================= */
+.rps-btn {
+    margin: 5px;
+}
+
+/* =========================
+   API POST GENERATOR STYLING
+   ========================= */
+#posts-container {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#posts-container .post {
+    padding: 15px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    background-color: #f3f4f6;
+}
+
+.dark-mode #posts-container .post {
+    background-color: #1f2937;
+    border-color: var(--primary-color);
+    color: #f9fafb;
+}
